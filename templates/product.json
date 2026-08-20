@@ -1,4 +1,12 @@
-
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -74,9 +82,109 @@
         "padding_bottom": 12
       }
     },
+    "faq_YGCN7g": {
+      "type": "faq",
+      "blocks": {
+        "question_BpnAiV": {
+          "type": "question",
+          "settings": {
+            "question": "¿Cómo funciona la placa NFC?",
+            "answer": "<p>Acercas cualquier móvil moderno (con NFC activado) a la placa y se abre automáticamente el enlace configurado.</p>"
+          }
+        },
+        "question_7XeQfB": {
+          "type": "question",
+          "settings": {
+            "question": "¿Cuánto tarda el envío?",
+            "answer": "<p>Entre 3 y 7 días laborables con envío desde almacén en la UE.</p>"
+          }
+        },
+        "question_NGG8yT": {
+          "type": "question",
+          "settings": {
+            "question": "¿Puedo cambiar el enlace después?",
+            "answer": "<p>Sí, la placa se reprograma cuantas veces quieras desde la app gratuita, sin coste adicional.</p>"
+          }
+        },
+        "question_k9zKPr": {
+          "type": "question",
+          "settings": {
+            "question": "¿Funciona con todos los móviles?",
+            "answer": "<p>Funciona con la gran mayoría de Android con NFC y con iPhone XS o superior (iOS 13+).</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_BpnAiV",
+        "question_7XeQfB",
+        "question_NGG8yT",
+        "question_k9zKPr"
+      ],
+      "name": "FAQ",
+      "settings": {
+        "heading": "Preguntas frecuentes",
+        "color_scheme": "",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "trust_badges_EKWnjV": {
+      "type": "trust-badges",
+      "blocks": {
+        "badge_hUTR9c": {
+          "type": "badge",
+          "settings": {
+            "icon": "truck",
+            "title": "Envío rápido y seguro",
+            "subtitle": "Desde el almacén directo a tu casa"
+          }
+        },
+        "badge_FqREHF": {
+          "type": "badge",
+          "settings": {
+            "icon": "lock",
+            "title": "Pago 100% seguro",
+            "subtitle": "Tarjeta, PayPal, Bizum"
+          }
+        },
+        "badge_kktLEd": {
+          "type": "badge",
+          "settings": {
+            "icon": "shield",
+            "title": "Garantía 2 años",
+            "subtitle": "Chip NFC sustituido si falla"
+          }
+        },
+        "badge_EJcgTn": {
+          "type": "badge",
+          "settings": {
+            "icon": "refresh",
+            "title": "30 días de devolución",
+            "subtitle": "Sin preguntas"
+          }
+        }
+      },
+      "block_order": [
+        "badge_hUTR9c",
+        "badge_FqREHF",
+        "badge_kktLEd",
+        "badge_EJcgTn"
+      ],
+      "name": "Trust badges",
+      "settings": {
+        "heading": "Por qué comprar con nosotros",
+        "color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
     "disclosures": {
       "type": "disclosures",
       "settings": {
+        "heading": "Disclosures",
+        "heading_size": "h2",
+        "open_by_default": false,
+        "color_scheme": "",
         "padding_top": 36,
         "padding_bottom": 0
       }
@@ -98,11 +206,19 @@
         "padding_top": 36,
         "padding_bottom": 28
       }
+    },
+    "sticky_add_to_cart_TYQPwe": {
+      "type": "sticky-add-to-cart",
+      "name": "Sticky add to cart",
+      "settings": {}
     }
   },
   "order": [
     "main",
+    "faq_YGCN7g",
+    "trust_badges_EKWnjV",
     "disclosures",
-    "related-products"
+    "related-products",
+    "sticky_add_to_cart_TYQPwe"
   ]
 }
