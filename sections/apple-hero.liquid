@@ -1,0 +1,58 @@
+{{ 'apple-theme.css' | asset_url | stylesheet_tag }}
+
+<header class="rt-hero">
+  <div class="rt-wrap">
+    {%- if section.settings.eyebrow != blank -%}
+      <span class="rt-eyebrow">{{ section.settings.eyebrow }}</span>
+    {%- endif -%}
+    <h1>{{ section.settings.heading }}</h1>
+    {%- if section.settings.subheading != blank -%}
+      <p class="rt-sub">{{ section.settings.subheading }}</p>
+    {%- endif -%}
+    <div class="rt-hero-ctas">
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link | default: '#' }}" class="rt-btn rt-btn-primary">{{ section.settings.button_label }}</a>
+      {%- endif -%}
+      {%- if section.settings.button_label_2 != blank -%}
+        <a href="{{ section.settings.button_link_2 | default: '#' }}" class="rt-btn rt-btn-secondary">{{ section.settings.button_label_2 }}</a>
+      {%- endif -%}
+    </div>
+
+    <div class="rt-hero-stage">
+      <svg viewBox="0 0 480 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="rtCardGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#eef4ff"/>
+            <stop offset="1" stop-color="#dbe8ff"/>
+          </linearGradient>
+          <filter id="rtSoft" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#000" flood-opacity="0.12"/>
+          </filter>
+        </defs>
+        <rect x="90" y="60" width="300" height="190" rx="22" fill="url(#rtCardGrad)" filter="url(#rtSoft)"/>
+        <circle cx="240" cy="140" r="34" fill="none" stroke="#0071e3" stroke-width="4"/>
+        <path d="M225 140a15 15 0 0 1 30 0" stroke="#0071e3" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M215 140a25 25 0 0 1 50 0" stroke="#0071e3" stroke-width="4" fill="none" stroke-linecap="round" opacity=".55"/>
+        <path d="M205 140a35 35 0 0 1 70 0" stroke="#0071e3" stroke-width="4" fill="none" stroke-linecap="round" opacity=".3"/>
+        <rect x="215" y="190" width="50" height="8" rx="4" fill="#0071e3" opacity=".35"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Apple Hero",
+  "class": "section-apple-hero",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Placas y tarjetas NFC" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Consigue más reseñas con un solo toque." },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Placas y tarjetas NFC programables para reseñas de Google, Facebook e Instagram. Sin apps para tus clientes, sin fricción, listas en 2 minutos." },
+    { "type": "text", "id": "button_label", "label": "Primary button label", "default": "Ver productos" },
+    { "type": "url", "id": "button_link", "label": "Primary button link" },
+    { "type": "text", "id": "button_label_2", "label": "Secondary button label", "default": "Cómo funciona" },
+    { "type": "url", "id": "button_link_2", "label": "Secondary button link" }
+  ],
+  "presets": [{ "name": "Apple Hero" }]
+}
+{% endschema %}

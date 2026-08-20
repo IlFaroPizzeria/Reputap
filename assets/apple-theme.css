@@ -1,0 +1,223 @@
+/* ============================================================
+   REPUTAP — Apple-style design system
+   ============================================================ */
+
+:root{
+  --rt-bg:#ffffff;
+  --rt-bg-soft:#f5f5f7;
+  --rt-ink:#1d1d1f;
+  --rt-ink-soft:#6e6e73;
+  --rt-accent:#0071e3;
+  --rt-accent-hover:#0077ed;
+  --rt-line:#d2d2d7;
+  --rt-radius:20px;
+  --rt-radius-sm:12px;
+  --rt-maxw:1120px;
+  --rt-ease:cubic-bezier(.4,0,.2,1);
+  --rt-font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;
+}
+
+/* ---------- Base overrides ---------- */
+body{
+  font-family:var(--rt-font);
+  color:var(--rt-ink);
+  -webkit-font-smoothing:antialiased;
+}
+.rt-wrap{max-width:var(--rt-maxw); margin:0 auto; padding:0 24px;}
+.rt-eyebrow{
+  font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--rt-accent); margin-bottom:12px; display:block;
+}
+.rt-center{text-align:center;}
+
+/* ---------- Buttons ---------- */
+.rt-btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:12px 26px; border-radius:980px; font-size:15px; font-weight:500;
+  cursor:pointer; border:1px solid transparent; transition:all .25s var(--rt-ease);
+  text-decoration:none; line-height:1.2;
+}
+.rt-btn-primary{background:var(--rt-accent); color:#fff;}
+.rt-btn-primary:hover{background:var(--rt-accent-hover); transform:translateY(-1px);}
+.rt-btn-secondary{background:transparent; color:var(--rt-accent); border-color:var(--rt-accent);}
+.rt-btn-secondary:hover{background:rgba(0,113,227,.06);}
+
+/* ---------- Scroll reveal ---------- */
+.rt-reveal{opacity:0; transform:translateY(24px); transition:opacity .6s var(--rt-ease), transform .6s var(--rt-ease);}
+.rt-reveal.rt-in{opacity:1; transform:translateY(0);}
+
+/* ============================================================
+   FREE SHIPPING BAR
+   ============================================================ */
+.rt-shipbar {
+  background: var(--rt-black, #1d1d1f);
+  color: #fff;
+  padding: 10px 20px;
+  position: relative;
+  z-index: 10;
+}
+
+.rt-shipbar__inner {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.rt-shipbar__inner span#rt-shipbar-text,
+.rt-shipbar__inner span:first-child {
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.rt-shipbar__inner strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.rt-shipbar__track {
+  width: 100%;
+  max-width: 320px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.rt-shipbar__fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--rt-blue, #0071e3);
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+
+.rt-shipbar--done .rt-shipbar__fill {
+  background: #30d158;
+}
+
+.rt-shipbar--done .rt-shipbar__inner span#rt-shipbar-text {
+  color: #30d158;
+  font-weight: 600;
+}
+
+@media (min-width: 700px) {
+  .rt-shipbar__inner {
+    flex-direction: row;
+    justify-content: center;
+  }
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.rt-hero{
+  padding:120px 0 100px; text-align:center;
+  background:linear-gradient(180deg,#fbfbfd 0%, #ffffff 100%);
+}
+.rt-hero h1{
+  font-size:clamp(38px,6vw,68px); line-height:1.05; letter-spacing:-.02em; font-weight:600;
+  margin-bottom:20px; color:var(--rt-ink);
+}
+.rt-hero p.rt-sub{
+  font-size:clamp(18px,2.2vw,22px); color:var(--rt-ink-soft); max-width:620px;
+  margin:0 auto 32px;
+}
+.rt-hero-ctas{display:flex; gap:16px; justify-content:center; margin-bottom:64px; flex-wrap:wrap;}
+.rt-hero-stage{max-width:480px; margin:0 auto;}
+.rt-hero-stage svg{animation:rt-float 5s ease-in-out infinite; width:100%; height:auto;}
+@keyframes rt-float{0%,100%{transform:translateY(0);} 50%{transform:translateY(-14px);}}
+
+/* ============================================================
+   HOW IT WORKS
+   ============================================================ */
+.rt-steps{background:var(--rt-bg-soft); padding:96px 0;}
+.rt-steps h2{font-size:clamp(28px,3.6vw,40px); font-weight:600; letter-spacing:-.02em; margin-bottom:8px;}
+.rt-steps-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:32px; margin-top:56px;}
+.rt-step{background:#fff; border-radius:var(--rt-radius); padding:36px 28px;}
+.rt-step .rt-num{
+  width:36px; height:36px; border-radius:50%; background:var(--rt-ink); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:600;
+  margin-bottom:20px;
+}
+.rt-step h3{font-size:19px; margin-bottom:8px; font-weight:600;}
+.rt-step p{color:var(--rt-ink-soft); font-size:15px; line-height:1.5;}
+
+/* ============================================================
+   PRODUCT GRID
+   ============================================================ */
+.rt-products{padding:96px 0;}
+.rt-products h2{font-size:clamp(28px,3.6vw,40px); font-weight:600; letter-spacing:-.02em; margin-bottom:8px;}
+.rt-products-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:56px;}
+.rt-product-card{
+  border:1px solid var(--rt-line); border-radius:var(--rt-radius); padding:20px 20px 24px;
+  text-align:left; transition:transform .35s var(--rt-ease), box-shadow .35s var(--rt-ease);
+  display:block; color:inherit; text-decoration:none;
+}
+.rt-product-card:hover{transform:translateY(-6px); box-shadow:0 20px 40px rgba(0,0,0,.08);}
+.rt-product-card .rt-art{
+  border-radius:14px; aspect-ratio:4/3; margin-bottom:20px; overflow:hidden;
+  background:var(--rt-bg-soft); display:flex; align-items:center; justify-content:center;
+}
+.rt-product-card .rt-art img{width:100%; height:100%; object-fit:cover;}
+.rt-product-card h3{font-size:16px; margin-bottom:4px; font-weight:600;}
+.rt-product-card .rt-price{color:var(--rt-ink-soft); font-size:14px; margin-bottom:16px;}
+.rt-product-card .rt-price .rt-compare{text-decoration:line-through; opacity:.6; margin-right:6px;}
+.rt-product-card .rt-btn{width:100%; padding:10px; font-size:13px;}
+.rt-product-card .rt-badge{
+  display:inline-block; font-size:11px; font-weight:600; color:var(--rt-accent);
+  background:rgba(0,113,227,.08); padding:4px 10px; border-radius:980px; margin-bottom:10px;
+}
+
+/* ============================================================
+   TRUST BADGES (compat con trust-badges.liquid)
+   ============================================================ */
+.rt-benefits{background:var(--rt-bg-soft); padding:96px 0;}
+.rt-benefits-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:32px; margin-top:56px;}
+.rt-benefit{text-align:center;}
+.rt-benefit .rt-icon{
+  width:56px; height:56px; border-radius:50%; background:#fff; margin:0 auto 16px;
+  display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,0,0,.06);
+}
+.rt-benefit h3{font-size:15px; margin-bottom:4px; font-weight:600;}
+.rt-benefit p{font-size:13px; color:var(--rt-ink-soft);}
+
+/* ============================================================
+   CROSS-SELL
+   ============================================================ */
+.rt-crosssell{padding:64px 0; border-top:1px solid var(--rt-line); margin-top:48px;}
+.rt-crosssell h2{font-size:22px; font-weight:600; margin-bottom:24px;}
+.rt-crosssell-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px;}
+
+/* ============================================================
+   STICKY ADD TO CART
+   ============================================================ */
+.rt-sticky-atc{
+  position:fixed; left:0; right:0; bottom:-100px; z-index:98;
+  background:rgba(255,255,255,.9); backdrop-filter:blur(20px);
+  border-top:1px solid var(--rt-line);
+  transition:bottom .3s var(--rt-ease);
+  padding:12px 0;
+}
+.rt-sticky-atc.rt-visible{bottom:0;}
+.rt-sticky-atc__inner{
+  max-width:var(--rt-maxw); margin:0 auto; padding:0 24px;
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+}
+.rt-sticky-atc__info{display:flex; align-items:center; gap:12px;}
+.rt-sticky-atc__info img{width:44px; height:44px; border-radius:8px; object-fit:cover;}
+.rt-sticky-atc__title{font-size:14px; font-weight:600;}
+.rt-sticky-atc__price{font-size:13px; color:var(--rt-ink-soft);}
+
+/* ---------- Responsive ---------- */
+@media (max-width:900px){
+  .rt-steps-grid{grid-template-columns:1fr;}
+  .rt-products-grid{grid-template-columns:repeat(2,1fr);}
+  .rt-benefits-grid{grid-template-columns:repeat(2,1fr);}
+  .rt-sticky-atc__info img{display:none;}
+}

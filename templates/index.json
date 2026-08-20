@@ -1,0 +1,167 @@
+
+{
+  "sections": {
+    "apple_hero_nY9rEY": {
+      "type": "apple-hero",
+      "name": "Apple Hero",
+      "settings": {
+        "eyebrow": "Placas y tarjetas NFC",
+        "heading": "Consigue más reseñas con un solo toque.",
+        "subheading": "Placas y tarjetas NFC programables para reseñas de Google, Facebook e Instagram. Sin apps para tus clientes, sin fricción, listas en 2 minutos.",
+        "button_label": "Ver productos",
+        "button_link": "",
+        "button_label_2": "Cómo funciona",
+        "button_link_2": ""
+      }
+    },
+    "how_it_works_JfwjWi": {
+      "type": "how-it-works",
+      "blocks": {
+        "step_DPWXBp": {
+          "type": "step",
+          "settings": {
+            "title": "Configura tu enlace",
+            "text": "Programa la placa o tarjeta con una app gratuita, en menos de 2 minutos."
+          }
+        },
+        "step_qMacwV": {
+          "type": "step",
+          "settings": {
+            "title": "Colócala a la vista",
+            "text": "Mostrador, mesa o zona de caja — donde tus clientes la vean sin esfuerzo."
+          }
+        },
+        "step_zqCPUc": {
+          "type": "step",
+          "settings": {
+            "title": "Un toque, listo",
+            "text": "Tus clientes acercan el móvil y acceden directamente, sin buscar ni escribir nada."
+          }
+        }
+      },
+      "block_order": [
+        "step_DPWXBp",
+        "step_qMacwV",
+        "step_zqCPUc"
+      ],
+      "name": "Cómo funciona",
+      "settings": {
+        "eyebrow": "Así de simple",
+        "heading": "De la caja a tu primera reseña, en 3 pasos."
+      }
+    },
+    "apple_product_grid_8JULrX": {
+      "type": "apple-product-grid",
+      "name": "Apple Product Grid",
+      "settings": {
+        "eyebrow": "Catálogo",
+        "heading": "Elige tu formato.",
+        "collection": "",
+        "products_to_show": 6
+      }
+    },
+    "trust_badges_pRBGP6": {
+      "type": "trust-badges",
+      "blocks": {
+        "badge_hhUXcx": {
+          "type": "badge",
+          "settings": {
+            "icon": "truck",
+            "title": "Envío rápido y seguro",
+            "subtitle": "Desde el almacén directo a tu casa"
+          }
+        },
+        "badge_jfbM6C": {
+          "type": "badge",
+          "settings": {
+            "icon": "lock",
+            "title": "Pago 100% seguro",
+            "subtitle": "Tarjeta, PayPal, Bizum"
+          }
+        },
+        "badge_7fEBHK": {
+          "type": "badge",
+          "settings": {
+            "icon": "shield",
+            "title": "Garantía 2 años",
+            "subtitle": "Chip NFC sustituido si falla"
+          }
+        },
+        "badge_ir3pCe": {
+          "type": "badge",
+          "settings": {
+            "icon": "refresh",
+            "title": "30 días de devolución",
+            "subtitle": "Sin preguntas"
+          }
+        }
+      },
+      "block_order": [
+        "badge_hhUXcx",
+        "badge_jfbM6C",
+        "badge_7fEBHK",
+        "badge_ir3pCe"
+      ],
+      "name": "Trust badges",
+      "settings": {
+        "heading": "Por qué comprar con nosotros",
+        "color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "faq_UpYANP": {
+      "type": "faq",
+      "blocks": {
+        "question_eW68bh": {
+          "type": "question",
+          "settings": {
+            "question": "¿Cómo funciona la placa NFC?",
+            "answer": "<p>Acercas cualquier móvil moderno (con NFC activado) a la placa y se abre automáticamente el enlace configurado.</p>"
+          }
+        },
+        "question_y8LRXG": {
+          "type": "question",
+          "settings": {
+            "question": "¿Cuánto tarda el envío?",
+            "answer": "<p>Entre 3 y 7 días laborables con envío desde almacén en la UE.</p>"
+          }
+        },
+        "question_H8JfE4": {
+          "type": "question",
+          "settings": {
+            "question": "¿Puedo cambiar el enlace después?",
+            "answer": "<p>Sí, la placa se reprograma cuantas veces quieras desde la app gratuita, sin coste adicional.</p>"
+          }
+        },
+        "question_c8icjj": {
+          "type": "question",
+          "settings": {
+            "question": "¿Funciona con todos los móviles?",
+            "answer": "<p>Funciona con la gran mayoría de Android con NFC y con iPhone XS o superior (iOS 13+).</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_eW68bh",
+        "question_y8LRXG",
+        "question_H8JfE4",
+        "question_c8icjj"
+      ],
+      "name": "FAQ",
+      "settings": {
+        "heading": "Preguntas frecuentes",
+        "color_scheme": "",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "apple_hero_nY9rEY",
+    "how_it_works_JfwjWi",
+    "apple_product_grid_8JULrX",
+    "trust_badges_pRBGP6",
+    "faq_UpYANP"
+  ]
+}

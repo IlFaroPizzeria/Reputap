@@ -1,0 +1,66 @@
+{{ 'apple-theme.css' | asset_url | stylesheet_tag }}
+
+<section class="rt-steps" id="rt-steps-{{ section.id }}">
+  <div class="rt-wrap">
+    {%- if section.settings.eyebrow != blank -%}
+      <span class="rt-eyebrow rt-center" style="text-align:center;">{{ section.settings.eyebrow }}</span>
+    {%- endif -%}
+    <h2 class="rt-center">{{ section.settings.heading }}</h2>
+    <div class="rt-steps-grid">
+      {%- for block in section.blocks -%}
+        <div class="rt-step rt-reveal" {{ block.shopify_attributes }}>
+          <div class="rt-num">{{ forloop.index }}</div>
+          <h3>{{ block.settings.title }}</h3>
+          <p>{{ block.settings.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  (function(){
+    var els = document.querySelectorAll('#rt-steps-{{ section.id }} .rt-reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function(e){ e.classList.add('rt-in'); }); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry, i){
+        if (entry.isIntersecting) {
+          setTimeout(function(){ entry.target.classList.add('rt-in'); }, i * 60);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    els.forEach(function(e){ io.observe(e); });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Cómo funciona",
+  "class": "section-how-it-works",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Así de simple" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "De la caja a tu primera reseña, en 3 pasos." }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Paso",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Título" },
+        { "type": "textarea", "id": "text", "label": "Texto" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cómo funciona",
+      "blocks": [
+        { "type": "step", "settings": { "title": "Configura tu enlace", "text": "Programa la placa o tarjeta con una app gratuita, en menos de 2 minutos." } },
+        { "type": "step", "settings": { "title": "Colócala a la vista", "text": "Mostrador, mesa o zona de caja — donde tus clientes la vean sin esfuerzo." } },
+        { "type": "step", "settings": { "title": "Un toque, listo", "text": "Tus clientes acercan el móvil y acceden directamente, sin buscar ni escribir nada." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,34 @@
+{%- comment -%}
+  Snippet: cross-sell.liquid
+  Uso (dentro de sections/main-product.liquid, después del bloque de descripción/compra):
+    {% render 'cross-sell', current_product: product, collection_handle: 'all' %}
+  Requiere: apple-theme.css ya incluido en la página.
+{%- endcomment -%}
+
+{%- assign rt_cs_collection = collections[collection_handle | default: 'all'] -%}
+
+{%- if rt_cs_collection != blank -%}
+  <section class="rt-crosssell">
+    <div class="rt-wrap" style="padding:0;">
+      <h2>También te puede interesar</h2>
+      <div class="rt-crosssell-grid">
+        {%- assign rt_shown = 0 -%}
+        {%- for product in rt_cs_collection.products -%}
+          {%- if product.id != current_product.id and rt_shown < 3 -%}
+            {%- assign rt_shown = rt_shown | plus: 1 -%}
+            <a href="{{ product.url }}" class="rt-product-card">
+              <div class="rt-art">
+                {%- if product.featured_image != blank -%}
+                  {{ product.featured_image | image_url: width: 400 | image_tag: loading: 'lazy', alt: product.featured_image.alt }}
+                {%- endif -%}
+              </div>
+              <h3>{{ product.title }}</h3>
+              <p class="rt-price">{{ product.price | money }}</p>
+              <span class="rt-btn rt-btn-secondary">Ver producto</span>
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}

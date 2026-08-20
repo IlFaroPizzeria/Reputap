@@ -1,0 +1,56 @@
+{%- comment -%}
+  Sticky add-to-cart bar for product pages.
+  Añade este section al final de sections/main-product.liquid (o inclúyelo aparte)
+  con: {% section 'sticky-add-to-cart' %}
+  Requiere que 'product' esté disponible en el contexto (página de producto).
+{%- endcomment -%}
+
+{{ 'component-sticky-atc.css' | asset_url | stylesheet_tag }}
+
+{%- if product -%}
+  <div class="sticky-atc" id="sticky-atc" data-product-id="{{ product.id }}">
+    <div class="page-width sticky-atc__inner">
+      <div class="sticky-atc__info">
+        {%- if product.featured_image != blank -%}
+          <img
+            src="{{ product.featured_image | image_url: width: 80 }}"
+            alt="{{ product.featured_image.alt | escape }}"
+            width="40"
+            height="40"
+            loading="lazy"
+          >
+        {%- endif -%}
+        <div>
+          <p class="sticky-atc__title">{{ product.title }}</p>
+          <p class="sticky-atc__price">{{ product.selected_or_first_available_variant.price | money }}</p>
+        </div>
+      </div>
+      <button
+        type="button"
+        class="sticky-atc__button button"
+        id="sticky-atc-button"
+        data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+        {% if product.selected_or_first_available_variant.available == false %}disabled{% endif %}
+      >
+        {%- if product.selected_or_first_available_variant.available -%}
+          {{ 'products.product.add_to_cart' | t }}
+        {%- else -%}
+          {{ 'products.product.sold_out' | t }}
+        {%- endif -%}
+      </button>
+    </div>
+  </div>
+
+  <script src="{{ 'sticky-add-to-cart.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Sticky add to cart",
+  "class": "section-sticky-atc",
+  "settings": [],
+  "presets": [
+    { "name": "Sticky add to cart" }
+  ]
+}
+{% endschema %}

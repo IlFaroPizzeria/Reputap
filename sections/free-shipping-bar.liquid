@@ -1,0 +1,70 @@
+{%- comment -%}
+  Snippet: free-shipping-bar.liquid
+  Uso: {% render 'free-shipping-bar' %}
+  Requiere: apple-theme.css ya incluido en la página (para los estilos .rt-shipbar).
+  Configura el umbral en la línea "assign rt_threshold" de abajo (en la unidad menor de tu moneda, p. ej. céntimos).
+{%- endcomment -%}
+
+{%- assign rt_threshold = 5000 -%} {%- comment -%} 50,00 € en céntimos {%- endcomment -%}
+
+<div class="rt-shipbar" id="rt-shipbar" data-threshold="{{ rt_threshold }}">
+  <div class="rt-shipbar__inner">
+    <span id="rt-shipbar-text">
+      {%- if cart.total_price >= rt_threshold -%}
+        ✓ ¡Envío gratis conseguido!
+      {%- else -%}
+        Te faltan <strong>{{ rt_threshold | minus: cart.total_price | money }}</strong> para envío gratis
+      {%- endif -%}
+    </span>
+    <span class="rt-shipbar__track">
+      <span class="rt-shipbar__fill" id="rt-shipbar-fill"></span>
+    </span>
+  </div>
+</div>
+
+<script>
+(function(){
+  var bar = document.getElementById('rt-shipbar');
+  if (!bar) return;
+  var threshold = parseInt(bar.dataset.threshold, 10);
+  var textEl = document.getElementById('rt-shipbar-text');
+  var fillEl = document.getElementById('rt-shipbar-fill');
+
+  function formatMoney(cents){
+    return (cents / 100).toLocaleString('es-ES', { style: 'currency', currency: '{{ cart.currency.iso_code | default: "EUR" }}' });
+  }
+
+  function render(totalCents){
+    var pct = Math.min(100, Math.round((totalCents / threshold) * 100));
+    fillEl.style.width = pct + '%';
+    if (totalCents >= threshold) {
+      textEl.innerHTML = '✓ ¡Envío gratis conseguido!';
+      bar.classList.add('rt-shipbar--done');
+    } else {
+      var remaining = threshold - totalCents;
+      textEl.innerHTML = 'Te faltan <strong>' + formatMoney(remaining) + '</strong> para envío gratis';
+      bar.classList.remove('rt-shipbar--done');
+    }
+  }
+
+  render({{ cart.total_price }});
+
+  function refresh(){
+    fetch('/cart.js')
+      .then(function(r){ return r.json(); })
+      .then(function(cart){ render(cart.total_price); })
+      .catch(function(){});
+  }
+
+  // Refresca tras cualquier envío de formulario de "añadir al carrito"
+  document.addEventListener('submit', function(e){
+    var form = e.target;
+    if (form && form.action && form.action.indexOf('/cart/add') !== -1) {
+      setTimeout(refresh, 600);
+    }
+  });
+
+  // Refresca si el tema dispara el pub/sub estándar de Dawn (si existe)
+  document.addEventListener('cart:refresh', refresh);
+})();
+</script>

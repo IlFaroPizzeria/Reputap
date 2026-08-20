@@ -1,0 +1,33 @@
+.trust-badges__heading {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.trust-badges__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+}
+
+.trust-badges__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.trust-badges__icon svg {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.trust-badges__title {
+  font-weight: 600;
+  margin: 0 0 0.15rem;
+}
+
+.trust-badges__subtitle {
+  margin: 0;
+  opacity: 0.75;
+  font-size: 0.9rem;
+}

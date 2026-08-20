@@ -1,0 +1,100 @@
+{{ 'component-trust-badges.css' | asset_url | stylesheet_tag }}
+
+<div class="trust-badges color-{{ section.settings.color_scheme }} gradient" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="trust-badges__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    <div class="trust-badges__grid">
+      {%- for block in section.blocks -%}
+        <div class="trust-badges__item" {{ block.shopify_attributes }}>
+          <div class="trust-badges__icon">
+            {%- case block.settings.icon -%}
+              {%- when 'shield' -%}
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                  <path d="M12 2 4 5v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V5l-8-3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              {%- when 'truck' -%}
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                  <path d="M2 6h12v9H2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M14 10h4l4 3v2h-8v-5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                  <circle cx="6.5" cy="18" r="1.8" stroke="currentColor" stroke-width="1.5"/>
+                  <circle cx="17.5" cy="18" r="1.8" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+              {%- when 'lock' -%}
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                  <rect x="5" y="11" width="14" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+              {%- when 'refresh' -%}
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                  <path d="M4 12a8 8 0 0 1 13.7-5.7L20 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M20 4v4h-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M20 12a8 8 0 0 1-13.7 5.7L4 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M4 20v-4h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              {%- else -%}
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                  <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+            {%- endcase -%}
+          </div>
+          <div class="trust-badges__text">
+            <p class="trust-badges__title">{{ block.settings.title }}</p>
+            {%- if block.settings.subtitle != blank -%}
+              <p class="trust-badges__subtitle">{{ block.settings.subtitle }}</p>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Trust badges",
+  "class": "section-trust-badges",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Por qué comprar con nosotros" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 100, "step": 4, "default": 36, "unit": "px" },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 100, "step": 4, "default": 36, "unit": "px" }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Badge",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "shield", "label": "Garantía" },
+            { "value": "truck", "label": "Envío" },
+            { "value": "lock", "label": "Pago seguro" },
+            { "value": "refresh", "label": "Devolución" }
+          ],
+          "default": "shield"
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Garantía 2 años" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Chip NFC sustituido si falla" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust badges",
+      "blocks": [
+        { "type": "badge", "settings": { "icon": "truck", "title": "Envío rápido y seguro", "subtitle": "Desde el almacén directo a tu casa" } },
+        { "type": "badge", "settings": { "icon": "lock", "title": "Pago 100% seguro", "subtitle": "Tarjeta, PayPal, Bizum" } },
+        { "type": "badge", "settings": { "icon": "shield", "title": "Garantía 2 años", "subtitle": "Chip NFC sustituido si falla" } },
+        { "type": "badge", "settings": { "icon": "refresh", "title": "30 días de devolución", "subtitle": "Sin preguntas" } }
+    ]
+    }
+  ]
+}
+{% endschema %}
