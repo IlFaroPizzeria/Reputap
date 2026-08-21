@@ -15,7 +15,7 @@
       "settings": {
         "eyebrow": "Placas y tarjetas NFC",
         "heading": "Consigue más reseñas con un solo toque.",
-        "subheading": "Placas y tarjetas NFC programables para reseñas de Google, Facebook e Instagram. Sin apps para tus clientes, sin fricción, listas en 2 minutos.",
+        "subheading": "Placas y tarjetas NFC programables para reseñas de Google, Facebook e Instagram. \n\nSin apps para tus clientes, sin fricción, listas en 2 minutos.",
         "button_label": "Ver productos",
         "button_link": "shopify://collections/frontpage",
         "button_label_2": "Cómo funciona",
@@ -84,7 +84,7 @@
           "settings": {
             "icon": "lock",
             "title": "Pago 100% seguro",
-            "subtitle": "Tarjeta, PayPal, Bizum"
+            "subtitle": "Tarjeta o PayPal"
           }
         },
         "badge_7fEBHK": {
